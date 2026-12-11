@@ -93,10 +93,12 @@ files = []
 for root, dirs, fs in os.walk(ROOT):
     dirs[:] = [d for d in dirs if d != ".git"]
     for f in fs:
-        if f.startswith("_repo_create") or f.endswith(".pyc") or f.endswith(".aux") or f.endswith(".log") or f.endswith(".out"):
-            continue
         p = os.path.join(root, f)
         rel = os.path.relpath(p, ROOT).replace("\\", "/")
+        if rel.startswith("wiki/") or rel.startswith("预览/"):
+            continue
+        if f.startswith("_repo_create") or f.endswith(".pyc") or f.endswith(".aux") or f.endswith(".log") or f.endswith(".out"):
+            continue
         files.append((rel, p))
 files.sort()
 print("待传文件 %d 个" % len(files), flush=True)
